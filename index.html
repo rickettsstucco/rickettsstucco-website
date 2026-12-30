@@ -18,7 +18,7 @@
   .hero div{position:relative;padding:40px 20px;max-width:900px}
   .hero h1{font-size:clamp(2rem,6vw,3.6rem);text-transform:uppercase;letter-spacing:2px}
   .hero p{font-size:1.25rem;margin:16px 0 26px}
-  section{padding:64px 5%;max-width:1200px;margin:auto}
+  section{scroll-margin-top:90px;padding:64px 5%;max-width:1200px;margin:auto}
   h2{font-size:2rem;text-align:center;margin-bottom:14px}
   .sub{text-align:center;max-width:760px;margin:0 auto 36px;font-size:1.1rem}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
@@ -39,21 +39,47 @@
   button{width:100%;margin-top:20px;padding:15px;background:#c9a45c;border:0;border-radius:6px;font-size:1.1rem;font-weight:bold;cursor:pointer}
   footer{background:#1c1a17;color:#fff;text-align:center;padding:50px 5%}
   footer a{color:#c9a45c}
+
+  .menubtn{background:none;border:1px solid #c9a45c;color:#fff;border-radius:6px;padding:9px 14px;font-size:1rem;cursor:pointer;font-family:Arial,sans-serif}
+  .menu{position:absolute;top:100%;left:0;background:#1c1a17;min-width:240px;padding:10px 0;display:none;box-shadow:0 12px 24px rgba(0,0,0,.3)}
+  .menu.open{display:block}.menu a{display:block;padding:12px 22px;color:#fff;text-decoration:none;font-family:Arial,sans-serif}.menu a:hover{background:#2c2822;color:#c9a45c}
+  .topbar{position:sticky}
+  details{background:#fff;border-radius:10px;padding:18px 22px;margin:12px auto;max-width:820px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+  summary{font-weight:bold;cursor:pointer;font-size:1.1rem}
+  .estimate-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:26px;max-width:1000px;margin:auto;align-items:start}
+  @media(max-width:760px){.estimate-wrap{grid-template-columns:1fr}}
+  .contact-card{background:#1c1a17;color:#fff;padding:30px;border-radius:10px}
+  .contact-card a{color:#c9a45c}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap}.btnrow button{flex:1}
 </style>
 </head>
 <body>
 <header class="topbar">
+  <button class="menubtn" id="menubtn" aria-label="Menu">☰ Menu</button>
+  <nav class="menu" id="menu">
+    <a href="#top">Home</a><a href="#what-we-do">What We Do</a><a href="#services">Services</a><a href="#projects">Our Projects</a><a href="#about">About Us</a><a href="#reviews">Reviews</a><a href="#questions">Questions &amp; Answers</a><a href="#contact">Request an Estimate</a>
+  </nav>
   <div class="logo">Ricketts' <span>STUCCO</span><small>When Quality Counts</small></div>
   <a class="callbtn" href="tel:+17274793936">Call (727) 479-3936</a>
 </header>
 
-<div class="hero"><div>
+<div class="hero" id="top"><div>
   <h1>New Home Stucco &amp; Stucco Repair</h1>
   <p>Quality stucco and stonework for homes across Ocala and Marion County — built to last since 1999.</p>
   <a class="callbtn" href="#contact">Get a Free Estimate</a>
 </div></div>
 
-<section>
+<section id="what-we-do">
+  <h2>What We Do</h2>
+  <p class="sub">Three ways we can help your walls — whether it's a new build, a house that needs a fresh face, or one bad wall that's letting water in.</p>
+  <div class="grid">
+    <div class="card"><div><h3>01 — New Stucco</h3><p>Full stucco systems for new construction and additions, over block or frame.</p><p>• Water-resistive barrier and metal lath<br>• Weep screed and control joints placed right<br>• Three-coat work: scratch, brown, finish<br>• Your choice of texture and finish</p><p><a href="#contact">Get a new-stucco estimate →</a></p></div></div>
+    <div class="card"><div><h3>02 — Re-Stucco</h3><p>A fresh coat over tired, stained, or dated stucco to bring the whole house back.</p><p>• Old surface prepped and bonded properly<br>• Cracks and problem spots fixed first<br>• New texture matched across every wall<br>• Ready for paint or color finish</p><p><a href="#contact">Get a re-stucco estimate →</a></p></div></div>
+    <div class="card"><div><h3>03 — Stucco Repair</h3><p>Cracks, holes, and damaged sections patched and blended so the repair disappears.</p><p>• Crack and hole repair<br>• Water-damaged sections cut out and rebuilt<br>• Texture matched to the existing wall<br>• Small jobs welcome</p><p><a href="#contact">Get a repair estimate →</a></p></div></div>
+  </div>
+</section>
+
+<section id="services">
   <h2>Where Quality Counts!</h2>
   <p class="sub">Ricketts' Stucco provides high-quality stucco installation, repair, and finishing for residential and commercial properties. New installs, repairs, and custom stonework design are among our offerings.</p>
   <div class="grid">
@@ -64,7 +90,7 @@
   </div>
 </section>
 
-<section>
+<section id="projects">
   <h2>Our Projects</h2>
   <p class="sub">Real work by Ricketts Stucco.</p>
   <div class="gallery">
@@ -83,12 +109,12 @@
   <a class="callbtn" href="tel:+17274793936">Call (727) 479-3936</a>
 </section>
 
-<section>
+<section id="about">
   <h2>Stucco-ing Properties Since 1999</h2>
   <p class="sub">Co-founded by Leason and Windy Ricketts, Ricketts' Stucco has delivered quality stucco craftsmanship since 1999. In over 25 years serving our community, we've completed more than 200 projects — each one built to last, with a signature focus on excellence.</p>
 </section>
 
-<section>
+<section id="reviews">
   <h2>What Our Clients Say</h2>
   <p class="sub">Five-star reviews from HomeAdvisor.</p>
   <div class="reviews">
@@ -102,9 +128,21 @@
   </div>
 </section>
 
+<section id="questions">
+  <h2>Questions &amp; Answers</h2>
+  <p class="sub">Before you call.</p>
+  <details><summary>How much does stucco cost?</summary><p>It depends on the size of the walls, the condition underneath, and the finish you choose — which is why estimates are free and based on seeing your actual walls. Call with rough measurements and we can talk ballpark; the written price comes after a look at the job.</p></details>
+  <details><summary>Can you match my existing texture on a repair?</summary><p>Yes — matching texture is most of what makes a repair invisible. We look at the surrounding wall first and blend the patch into it, so you're not left with an obvious square.</p></details>
+  <details><summary>How long does a job take?</summary><p>Repairs can be a day or two. A full house runs longer because each coat needs time to set before the next goes on — rushing that is how stucco fails. We'll give you a realistic schedule with your estimate.</p></details>
+  <details><summary>Do you do small jobs?</summary><p>Yes. A cracked corner or one damaged section is worth fixing before water gets in, and small repairs are welcome.</p></details>
+  <details><summary>What should I have ready when I call?</summary><p>Your town, whether it's new work, re-stucco, or repair, and a rough idea of size — house square footage or which walls are involved. Photos of the walls sent by text or email help a lot.</p></details>
+</section>
+
 <section id="contact">
-  <h2>Let's Work Together</h2>
-  <p class="sub">Interested in working together? Fill out the form and we'll be in touch shortly. We can't wait to hear from you!</p>
+  <h2>Request an Estimate</h2>
+  <p class="sub">Tell us about your job. The fastest way is a phone call. Prefer to write it out? Fill this in and it opens a ready-to-send email or text with your details — no account, nothing stored.</p>
+  <div class="estimate-wrap">
+  <div class="contact-card"><h3>Call or email</h3><p>Tell us where the house is, roughly how big the job is, and whether it's new work, a re-stucco, or a repair. Photos of the walls help — send them by text or email.</p><p><a href="tel:+17274793936">(727) 479-3936</a><br><a href="mailto:Rickettsstucco@gmail.com">Rickettsstucco@gmail.com</a></p></div>
   <form id="estimate">
     <label>Your name</label><input name="name" required>
     <label>Phone</label><input name="phone" type="tel" required>
@@ -113,8 +151,9 @@
     <select name="project"><option>New home stucco</option><option>Stucco repair</option><option>Skirting repair</option><option>Stone installation</option><option>Stucco lap-siding</option><option>Other</option></select>
     <label>Project location (city)</label><input name="location">
     <label>Additional details</label><textarea name="details" rows="4"></textarea>
-    <button type="submit">Send My Free Estimate Request</button>
+    <div class="btnrow"><button type="submit">Send by email</button><button type="button" id="sendtext">Send by text</button><button type="button" id="copydetails">Copy details</button></div><p id="copied" style="display:none;margin-top:10px">Copied — paste it into a text or email to us.</p><p style="margin-top:10px;font-size:.9rem">Email goes to Rickettsstucco@gmail.com; text goes to 727-479-3936. Attach wall photos if you have them.</p>
   </form>
+  </div>
 </section>
 
 <footer>
@@ -131,6 +170,13 @@ document.getElementById('estimate').addEventListener('submit',function(e){
   var body='Name: '+f.get('name')+'\nPhone: '+f.get('phone')+'\nEmail: '+f.get('email')+'\nProject: '+f.get('project')+'\nLocation: '+f.get('location')+'\nDetails: '+f.get('details');
   window.location.href='mailto:Rickettsstucco@gmail.com?subject='+encodeURIComponent('Free Estimate Request — '+f.get('project'))+'&body='+encodeURIComponent(body);
 });
+
+var menu=document.getElementById('menu');
+document.getElementById('menubtn').addEventListener('click',function(){menu.classList.toggle('open')});
+menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open')})});
+function detailsText(){var f=new FormData(document.getElementById('estimate'));return 'Free Estimate Request\nName: '+f.get('name')+'\nPhone: '+f.get('phone')+'\nEmail: '+f.get('email')+'\nProject: '+f.get('project')+'\nLocation: '+f.get('location')+'\nDetails: '+f.get('details');}
+document.getElementById('sendtext').addEventListener('click',function(){window.location.href='sms:+17274793936?&body='+encodeURIComponent(detailsText());});
+document.getElementById('copydetails').addEventListener('click',function(){navigator.clipboard.writeText(detailsText());document.getElementById('copied').style.display='block';});
 </script>
 </body>
 </html>
